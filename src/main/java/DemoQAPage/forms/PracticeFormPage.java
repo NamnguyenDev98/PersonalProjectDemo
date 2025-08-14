@@ -1,6 +1,6 @@
 package DemoQAPage.forms;
-
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 
 import static utilities.JavaScriptUtility.*;
 
@@ -51,5 +51,15 @@ public class PracticeFormPage extends FormsPage {
         return find(readingHobbyCheckbox).isSelected();
     }
 
+    // Click Submit
+    public void clickSubmit() {
+        clickJS(By.id("submit"));
+    }
+
+    // Warning require, check whether field has been red highlighted
+    public boolean isFieldInvalid(By locator) {
+        return (Boolean) ((JavascriptExecutor) driver)
+                .executeScript("return arguments[0].matches(':invalid')", driver.findElement(locator));
+    }
 
 }

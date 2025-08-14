@@ -11,6 +11,8 @@ public class WidgetsPage extends HomePage {
     private By datePickerMenuItem = By.xpath("//li[@id='item-2']/span[text()='Date Picker']");
     private By progressBarMenuItem = By.xpath("//li[@id='item-4']/span[text()='Progress Bar']");
     private By sliderMenuItem = By.xpath("//li[@id='item-3']/span[text()='Slider']");
+    private By autoCompleteMenu = By.xpath("//span[text()='Auto Complete']");
+
 
     public com.demoqa.pages.widgets.SelectMenuPage clickSelectMenu() {
         scrollToElementJS(selectMenuItem);
@@ -31,6 +33,11 @@ public class WidgetsPage extends HomePage {
         scrollToElementJS(sliderMenuItem);
         click(sliderMenuItem);
         return new SliderPage();
+    }
+    public AutoCompletePage clickAutoComplete() {
+        scrollToElementJS(autoCompleteMenu);
+        click(autoCompleteMenu);
+        return new AutoCompletePage();
     }
 
 
