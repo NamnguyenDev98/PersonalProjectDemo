@@ -6,6 +6,11 @@ import org.openqa.selenium.WebElement;
 public class WebTablesPage extends ElementsPage {
      //Edit button
     private By registrationAgeField = By.id("age");
+    private By firstNameField = By.id("firstName");
+    private By lastNameField = By.id("lastName");
+    private By userEmailField = By.id("userEmail");
+    private By salaryField = By.id("salary");
+    private By departmentField = By.id("department");
     private By submitButton = By.id("submit");
 
     public void clickEdit(String email) {
@@ -31,28 +36,23 @@ public class WebTablesPage extends ElementsPage {
     }
 
     public void setFirstName(String firstName) {
-        driver.findElement(By.id("firstName")).clear();
-        driver.findElement(By.id("firstName")).sendKeys(firstName);
+        set(firstNameField, firstName);
     }
 
     public void setLastName(String lastName) {
-        driver.findElement(By.id("lastName")).clear();
-        driver.findElement(By.id("lastName")).sendKeys(lastName);
+        set(lastNameField, lastName);
     }
 
     public void setEmail(String email) {
-        driver.findElement(By.id("userEmail")).clear();
-        driver.findElement(By.id("userEmail")).sendKeys(email);
+        set(userEmailField, email);
     }
 
     public void setSalary(String salary) {
-        driver.findElement(By.id("salary")).clear();
-        driver.findElement(By.id("salary")).sendKeys(salary);
+        set(salaryField, salary);
     }
 
     public void setDepartment(String department) {
-        driver.findElement(By.id("department")).clear();
-        driver.findElement(By.id("department")).sendKeys(department);
+        set(departmentField, department);
     }
 
     public void clickSubmit() {
